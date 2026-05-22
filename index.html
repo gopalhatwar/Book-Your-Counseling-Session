@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imarticus Learning - Video Counseling Scheduler</title>
+  <!-- Google Fonts: Outfit for headers, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Animated background canvas or gradient blobs -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header animate-fade-in">
+      <div class="header-top-row">
+        <div class="logo">
+          <img src="logo_imarticus_transparent.png" alt="Imarticus Learning" class="logo-image">
+        </div>
+      </div>
+      <p class="tagline">Empowering Global Professions & Assured Placements</p>
+    </header>
+
+    <!-- Main Card Container -->
+    <main class="main-card-wrapper animate-slide-up">
+      
+      <!-- VIEW 1: BOOKING FORM -->
+      <section id="booking-view" class="card-view active">
+        <div class="card-header">
+          <h2>Book Video Counseling</h2>
+          <p>Schedule a 1-on-1 virtual call with our career advisors to find your path to success.</p>
+        </div>
+
+        <form id="counseling-form" novalidate>
+          <!-- Grid for personal details -->
+          <div class="form-grid">
+            <!-- Full Name -->
+            <div class="input-group">
+              <label for="name"><i class="fa-regular fa-user"></i> Full Name</label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required>
+              <span class="error-msg" id="name-error">Please enter your full name.</span>
+            </div>
+
+            <!-- Email -->
+            <div class="input-group">
+              <label for="email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required>
+              <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Phone Number -->
+            <div class="input-group">
+              <label for="phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="9876543210" required>
+              <span class="error-msg" id="phone-error">Please enter a valid 10-digit phone number.</span>
+            </div>
+
+            <!-- Program Selection -->
+            <div class="input-group">
+              <label for="program"><i class="fa-solid fa-book-open"></i> Preferred Program</label>
+              <div class="select-wrapper">
+                <select id="program" name="program" required>
+                  <option value="" disabled selected>Select a program</option>
+                  <option value="acca">ACCA (Global CA - Passing Guaranteed + Job Guaranteed) Program</option>
+                  <option value="cibop">CIBOP (Investment Banking - Job Assured Program)</option>
+                  <option value="financial_analyst">Financial Analyst (KPMG FAP / PGFAP / CFA (Passing Guaranteed))</option>
+                  <option value="cma_us">CMA - US (Management Program - International Certification)</option>
+                  <option value="need_guidance">Need Guidance - Which is best course based on my Profile</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+              </div>
+              <span class="error-msg" id="program-error">Please select a program.</span>
+            </div>
+          </div>
+
+          <!-- Interactive Date/Time Slot Section -->
+          <div class="scheduler-section">
+            <h3 class="section-title"><i class="fa-regular fa-calendar-days"></i> Select Date & Time Slot</h3>
+            
+            <!-- Horizontal Date Picker Slider -->
+            <div class="date-selector-container">
+              <button type="button" class="slider-btn prev-btn" id="prev-date-btn" disabled>
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <div class="dates-slider" id="dates-slider">
+                <!-- Javascript will dynamically inject dates -->
+              </div>
+              <button type="button" class="slider-btn next-btn" id="next-date-btn">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+
+            <!-- Time Slots Grid -->
+            <div class="time-slots-container">
+              <p class="time-slots-label" id="slots-header-label">Available Slots</p>
+              <div class="slots-grid" id="slots-grid">
+                <!-- Javascript will dynamically inject slots based on chosen date -->
+                <p class="no-date-msg">Please select a date first to view slots.</p>
+              </div>
+            </div>
+            <span class="error-msg" id="scheduler-error">Please select both a date and a time slot.</span>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <span>Schedule Counseling Session</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+      </section>
+
+
+      <!-- VIEW 2: SUCCESS & PROGRAM INFORMATION -->
+      <section id="success-view" class="card-view">
+        <div class="success-banner animate-bounce-in">
+          <div class="success-icon-wrapper">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h2>Booking Scheduled!</h2>
+          <p id="success-message">We've received your request. An email notification has been dispatched with the counseling details.</p>
+        </div>
+
+        <!-- Appointment Summary -->
+        <div class="appointment-summary">
+          <div class="summary-item">
+            <span class="summary-label">Candidate</span>
+            <span class="summary-val" id="summary-name">John Doe</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Date & Time</span>
+            <span class="summary-val" id="summary-datetime"><i class="fa-regular fa-calendar"></i> May 25, 2026 at 2:00 PM</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Program Selected</span>
+            <span class="summary-val highlight" id="summary-program">ACCA Global CA Program</span>
+          </div>
+        </div>
+
+        <hr class="view-divider">
+
+        <!-- Program Deep Dive Info Panel -->
+        <div class="program-insight-panel">
+          <div class="insight-header">
+            <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Selected Program Insights</h3>
+            <p>Here is some vital information about the course before our counseling call.</p>
+          </div>
+
+          <!-- Dynamic Program Info Card (Injected by JS) -->
+          <div id="dynamic-program-info" class="dynamic-info-card">
+            <!-- Program details content injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="success-actions">
+          <button type="button" class="btn-secondary" id="book-another-btn">
+            <i class="fa-solid fa-rotate-left"></i> Book Another Session
+          </button>
+          <a href="tel:+91-7045960697" class="btn-primary" id="call-counselor-btn">
+            <i class="fa-solid fa-phone"></i> Call your Counselor Now
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer animate-fade-in">
+      <p>&copy; 2026 Imarticus Learning. All rights reserved. | Secured with SSL encryption.</p>
+    </footer>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <p>Confirming your booking slot...</p>
+    </div>
+  </div>
+
+
+
+  <!-- SANDBOX DISPATCH MODAL -->
+  <div id="sandbox-modal" class="modal-overlay">
+    <div class="modal-content glass-card sandbox-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-envelope-open-text"></i> Email Sandbox Dispatch</h3>
+        <button type="button" class="close-modal-btn" id="close-sandbox-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc"><i class="fa-solid fa-circle-info"></i> The booking is processed. Below is a preview of the HTML email notification that is automatically generated and dispatched:</p>
+        
+        <div class="email-preview-frame" id="email-preview-frame">
+          <!-- Email HTML preview goes here -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" id="sandbox-proceed-btn">Proceed to Program Details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>
