@@ -89,6 +89,12 @@ body {
   justify-content: space-between;
 }
 
+@media (max-width: 600px) {
+  .app-container {
+    padding: 1rem 0.75rem;
+  }
+}
+
 /* Header */
 .app-header {
   text-align: center;
@@ -157,6 +163,14 @@ body {
   overflow: hidden;
   margin-bottom: 2rem;
   flex-grow: 1;
+}
+
+@media (max-width: 600px) {
+  .main-card-wrapper {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+  }
 }
 
 /* Card View Management */
@@ -358,6 +372,8 @@ body {
   scroll-behavior: smooth;
   padding: 0.25rem 0.1rem;
   scrollbar-width: none; /* Hide standard Firefox scrollbar */
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
 }
 
 .dates-slider::-webkit-scrollbar {
@@ -378,6 +394,12 @@ body {
   transition: background var(--transition-speed), border-color var(--transition-speed), opacity var(--transition-speed);
   flex-shrink: 0;
   z-index: 2;
+}
+
+@media (max-width: 600px) {
+  .slider-btn {
+    display: none;
+  }
 }
 
 .slider-btn:hover:not(:disabled) {
@@ -405,6 +427,7 @@ body {
   transition: transform 0.2s, background-color var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
   flex-shrink: 0;
   user-select: none;
+  scroll-snap-align: start;
 }
 
 .date-item:hover {
@@ -961,7 +984,7 @@ body {
 /* Modals & Email Configurations */
 .header-top-row {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   margin-bottom: 0.5rem;
 }
@@ -2711,6 +2734,12 @@ body {
   align-items: center;
 }
 
+@media (max-width: 480px) {
+  .fa-dash-sidebar {
+    display: none;
+  }
+}
+
 .fa-dash-sidebar .fa-dash-side-item {
   width: 14px;
   height: 14px;
@@ -3247,18 +3276,18 @@ body {
   }
   
   .cma-roadmap-timeline {
-    padding-left: 1.5rem;
+    padding-left: 2.2rem;
   }
   
   .cma-roadmap-timeline::before {
-    left: 8px;
+    left: 12px;
   }
   
   .cma-roadmap-icon-wrapper {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     font-size: 0.7rem;
-    margin-left: -14px;
+    margin-left: -13px;
   }
   
   .cma-roadmap-number {
